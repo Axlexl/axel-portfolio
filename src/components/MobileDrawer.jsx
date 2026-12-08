@@ -62,7 +62,7 @@ export default function MobileDrawer({ darkMode, setDarkMode, activeSection, dra
                 &lt;/&gt;
               </div>
               <div>
-                <p style={{ fontSize: 13, fontWeight: 700, color: '#a78bfa' }}>Axel Socobos</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: darkMode ? '#a78bfa' : '#5b4acb' }}>Axel Socobos</p>
                 <p style={{ fontSize: 10, color: muted }}>3rd Year IT Student</p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export default function MobileDrawer({ darkMode, setDarkMode, activeSection, dra
 
             {/* Download CV */}
             <a
-              href="/cv.pdf"
+              href="/documents/cv.pdf"
               download
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,

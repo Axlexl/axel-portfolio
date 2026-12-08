@@ -5,13 +5,13 @@ import LoadingScreen from './components/LoadingScreen'
 import StarField from './components/StarField'
 import Navbar from './components/Navbar'
 import MobileDrawer from './components/MobileDrawer'
-import Hero from './components/Hero'
-import AboutMe from './components/AboutMe'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import Experience from './components/Experience'
-import Education from './components/Education'
-import Contact from './components/Contact'
+import Hero from './sections/Hero'
+import AboutMe from './sections/AboutMe'
+import Skills from './sections/Skills'
+import Projects from './sections/Projects'
+import Experience from './sections/Experience'
+import Education from './sections/Education'
+import Contact from './sections/Contact'
 
 function App() {
   const [loading,      setLoading]      = useState(true)
@@ -28,7 +28,7 @@ function App() {
 
   /* Body background */
   useEffect(() => {
-    document.body.style.backgroundColor = darkMode ? '#020818' : '#f0f0ff'
+    document.body.style.backgroundColor = darkMode ? '#020818' : '#f7f8fc'
     document.body.style.color           = darkMode ? '#e2e8f0' : '#0f172a'
   }, [darkMode])
 
@@ -81,7 +81,9 @@ function App() {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             style={{
               minHeight: '100vh',
-              backgroundColor: darkMode ? '#020818' : '#f0f0ff',
+              background: darkMode
+                ? '#020818'
+                : 'linear-gradient(180deg, #f8f9ff 0%, #f5f7fc 55%, #f9f8ff 100%)',
               color: darkMode ? '#e2e8f0' : '#0f172a',
               transition: 'background-color 0.3s, color 0.3s',
               position: 'relative',
@@ -110,6 +112,7 @@ function App() {
                   background:'radial-gradient(circle, rgba(14,165,233,0.045) 0%, transparent 65%)', filter:'blur(30px)' }} />
               </>
             )}
+            {!darkMode && <div className="light-mode-effects" aria-hidden="true" />}
             <div style={{ position: 'relative', zIndex: 50 }}>
               <Navbar
                 darkMode={darkMode}

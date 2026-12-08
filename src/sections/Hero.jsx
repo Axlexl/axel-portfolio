@@ -68,7 +68,7 @@ export default function Hero({ darkMode }) {
   }, [displayed, deleting, wordIndex])
 
   const card = {
-    background:    darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.85)',
+    background:    darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(255,255,255,0.92)',
     border:        `1px solid ${darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.15)'}`,
     backdropFilter: 'blur(12px)',
   }
@@ -86,9 +86,13 @@ export default function Hero({ darkMode }) {
     >
       {/* BG glows */}
       <div style={{ position:'absolute', top:-100, right:-100, width:600, height:600, borderRadius:'50%', pointerEvents:'none',
-        background:'radial-gradient(circle,rgba(14,165,233,0.09) 0%,transparent 65%)' }} />
+        background: darkMode
+          ? 'radial-gradient(circle,rgba(14,165,233,0.09) 0%,transparent 65%)'
+          : 'radial-gradient(circle,rgba(108,99,255,0.07) 0%,transparent 65%)' }} />
       <div style={{ position:'absolute', bottom:-80, left:-80, width:500, height:500, borderRadius:'50%', pointerEvents:'none',
-        background:'radial-gradient(circle,rgba(108,99,255,0.10) 0%,transparent 65%)' }} />
+        background: darkMode
+          ? 'radial-gradient(circle,rgba(108,99,255,0.10) 0%,transparent 65%)'
+          : 'radial-gradient(circle,rgba(14,165,233,0.045) 0%,transparent 65%)' }} />
 
       <div style={{ maxWidth:1100, margin:'0 auto', width:'100%' }}>
 
@@ -145,7 +149,7 @@ export default function Hero({ darkMode }) {
               </button>
 
               <a
-                href="/cv.pdf" download
+                href="/documents/cv.pdf" download
                 style={{
                   display:'flex', alignItems:'center', gap:8,
                   padding:'12px 24px', borderRadius:12, textDecoration:'none',
@@ -228,13 +232,13 @@ export default function Hero({ darkMode }) {
                   background:'conic-gradient(from 0deg,#6c63ff,#a78bfa,#ec4899,#6c63ff)' }}
               />
               <div style={{ position:'absolute', inset:0, borderRadius:'50%',
-                background: darkMode ? '#020818' : '#f0f0ff', margin:4 }} />
+                background: darkMode ? '#020818' : '#f7f8fc', margin:4 }} />
               <div style={{ position:'absolute', inset:8, borderRadius:'50%',
                 background:'linear-gradient(135deg,#1e1b4b,#312e81,#6c63ff)',
                 display:'flex', alignItems:'center', justifyContent:'center',
                 overflow:'hidden', boxShadow:'inset 0 0 40px rgba(0,0,0,0.4)' }}>
                 <img
-                  src="/photo.jpg"
+                  src="/images/photo.jpg"
                   alt="Axel Socobos"
                   style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top center' }}
                   onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='block' }}
@@ -291,7 +295,7 @@ export default function Hero({ darkMode }) {
                     <p style={{ fontSize:22, fontWeight:900, lineHeight:1.1,
                       background:'linear-gradient(135deg,#6c63ff,#a78bfa)',
                       WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent' }}>{value}</p>
-                    <p style={{ fontSize:11, color: darkMode?'#64748b':'#94a3b8' }}>{label}</p>
+                    <p style={{ fontSize:11, color:'#64748b' }}>{label}</p>
                   </div>
                 </div>
               ))}
@@ -313,7 +317,7 @@ export default function Hero({ darkMode }) {
                   style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:4, cursor:'default' }}
                   title={name}>
                   <Icon size={22} style={{ color }}/>
-                  <span style={{ fontSize:8, fontWeight:500, color: darkMode?'#475569':'#94a3b8', textAlign:'center' }}>{name}</span>
+                  <span style={{ fontSize:8, fontWeight:500, color: darkMode?'#475569':'#64748b', textAlign:'center' }}>{name}</span>
                 </motion.div>
               ))}
             </div>

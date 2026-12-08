@@ -35,9 +35,12 @@ const desktop = [
 ]
 
 const levelColor = { Advanced:'#0ea5e9', Intermediate:'#6c63ff', Basic:'#f59e0b' }
+const lightLevelColor = { Advanced:'#0369a1', Intermediate:'#5b4acb', Basic:'#b45309' }
 
 function SkillItem({ name, level, icon:Icon, color, darkMode, delay, inView }) {
   const lc = levelColor[level] || '#6c63ff'
+  const levelTextColor = darkMode ? lc : lightLevelColor[level] || '#5b4acb'
+  const iconColor = !darkMode && color === '#ffffff' ? '#334155' : color
   return (
     <motion.div
       initial={{ opacity:0, y:16 }}
@@ -56,12 +59,12 @@ function SkillItem({ name, level, icon:Icon, color, darkMode, delay, inView }) {
       <div style={{ width:38,height:38,borderRadius:10,flexShrink:0,
         background:`${color}18`, display:'flex',alignItems:'center',justifyContent:'center',
         border:`1px solid ${color}30` }}>
-        <Icon size={20} style={{ color }}/>
+        <Icon size={20} style={{ color:iconColor }}/>
       </div>
       <div style={{ flex:1, minWidth:0 }}>
         <p style={{ fontSize:13,fontWeight:600,lineHeight:1.2,
           color: darkMode?'#e2e8f0':'#1e293b', marginBottom:2 }}>{name}</p>
-        <p style={{ fontSize:11,color:lc,fontWeight:600 }}>{level}</p>
+        <p style={{ fontSize:11,color:levelTextColor,fontWeight:600 }}>{level}</p>
       </div>
       <div style={{ width:8,height:8,borderRadius:'50%',flexShrink:0,
         background:lc, boxShadow:`0 0 7px ${lc}` }}/>
@@ -91,7 +94,7 @@ function SkillCard({ title, subtitle, items, darkMode, inView, baseDelay, accent
         </div>
         <div>
           <h3 style={{ fontSize:17,fontWeight:800,color:strong,lineHeight:1.1 }}>{title}</h3>
-          {subtitle && <p style={{ fontSize:11,color:darkMode?'#64748b':'#94a3b8',marginTop:2 }}>{subtitle}</p>}
+          {subtitle && <p style={{ fontSize:11,color:'#64748b',marginTop:2 }}>{subtitle}</p>}
         </div>
       </div>
       <div style={{ height:1,background:darkMode?'rgba(255,255,255,0.06)':'rgba(108,99,255,0.08)',marginBottom:18 }}/>
@@ -107,7 +110,7 @@ function SkillCard({ title, subtitle, items, darkMode, inView, baseDelay, accent
 export default function Skills({ darkMode }) {
   const [ref, inView] = useScrollReveal(0.08)
   const strong = darkMode ? '#f1f5f9' : '#0f172a'
-  const muted  = darkMode ? '#64748b' : '#94a3b8'
+  const muted  = '#64748b'
 
   return (
     <section id="skills" style={{ padding:'80px 24px' }}>

@@ -15,6 +15,7 @@ export default function AboutMe({ darkMode }) {
 
   const strong  = darkMode ? '#f1f5f9' : '#0f172a'
   const muted   = darkMode ? '#94a3b8' : '#64748b'
+  const accent  = darkMode ? '#a78bfa' : '#5b4acb'
   const cardBg  = darkMode ? 'rgba(255,255,255,0.06)' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.13)'
   const card    = { background:cardBg, border:`1px solid ${cardBdr}` }
@@ -56,7 +57,7 @@ export default function AboutMe({ darkMode }) {
               overflow:'hidden', flexShrink:0,
             }}>
               <img
-                src="/photo.jpg"
+                src="/images/photo.jpg"
                 alt="Axel Socobos"
                 style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top center' }}
                 onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
@@ -66,7 +67,7 @@ export default function AboutMe({ darkMode }) {
 
             <div style={{ textAlign:'center' }}>
               <h3 style={{ fontSize:20,fontWeight:800,color:strong,marginBottom:4 }}>{personalInfo.name}</h3>
-              <p style={{ fontSize:13,color:'#a78bfa',fontWeight:500 }}>{personalInfo.title}</p>
+              <p style={{ fontSize:13,color:accent,fontWeight:500 }}>{personalInfo.title}</p>
             </div>
 
             <div style={{ width:'100%', height:1, background: darkMode?'rgba(255,255,255,0.07)':'rgba(108,99,255,0.1)' }}/>
@@ -136,7 +137,7 @@ export default function AboutMe({ darkMode }) {
               display:'flex', flexDirection:'column', gap:14,
               boxShadow: darkMode?'0 4px 28px rgba(0,0,0,0.25)':'0 4px 28px rgba(108,99,255,0.08)' }}>
               {[
-                <>Hey there! I'm <strong style={{ color:'#a78bfa' }}>Axel Socobos</strong>, a 3rd Year IT student based in the Philippines. I'm passionate about creating meaningful software that solves real world problems.</>,
+                <>Hey there! I'm <strong style={{ color:accent }}>Axel Socobos</strong>, a 3rd Year IT student based in the Philippines. I'm passionate about creating meaningful software that solves real world problems.</>,
                 <>My journey started with curiosity taking apart how websites work, experimenting with code, and never stopping. Today I build everything from web apps to mobile and desktop solutions.</>,
                 <>When I'm not coding, you'll find me exploring new technologies, contributing to academic projects, and collaborating with others to bring ideas to life.</>,
               ].map((para, i) => (

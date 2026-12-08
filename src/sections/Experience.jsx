@@ -9,6 +9,7 @@ export default function Experience({ darkMode }) {
 
   const strong  = darkMode ? '#f1f5f9' : '#0f172a'
   const muted   = darkMode ? '#94a3b8' : '#64748b'
+  const accent  = darkMode ? '#a78bfa' : '#5b4acb'
   const cardBg  = darkMode ? '#0b1628' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.15)'
 
@@ -64,7 +65,7 @@ export default function Experience({ darkMode }) {
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 12 }}>
                   <div>
                     <h3 style={{ fontSize: 16, fontWeight: 800, color: strong, marginBottom: 3 }}>{item.role}</h3>
-                    <p style={{ fontSize: 13, fontWeight: 600, color: '#a78bfa' }}>{item.company}</p>
+                    <p style={{ fontSize: 13, fontWeight: 600, color: accent }}>{item.company}</p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '5px 12px', borderRadius: 99, flexShrink: 0, background: 'rgba(108,99,255,0.12)', border: '1px solid rgba(108,99,255,0.25)', fontSize: 11, fontWeight: 600, color: '#6c63ff' }}>
                     <FiCalendar size={11} /> {item.period}
@@ -73,7 +74,7 @@ export default function Experience({ darkMode }) {
                 <p style={{ fontSize: 13, lineHeight: 1.7, color: muted, marginBottom: 16 }}>{item.description}</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {item.tags.map((tag, ti) => (
-                    <span key={ti} style={{ fontSize: 11, padding: '4px 12px', borderRadius: 99, fontWeight: 600, background: 'rgba(108,99,255,0.12)', color: '#a78bfa', border: '1px solid rgba(108,99,255,0.22)' }}>
+                    <span key={ti} style={{ fontSize: 11, padding: '4px 12px', borderRadius: 99, fontWeight: 600, background: 'rgba(108,99,255,0.12)', color: accent, border: '1px solid rgba(108,99,255,0.22)' }}>
                       {tag}
                     </span>
                   ))}

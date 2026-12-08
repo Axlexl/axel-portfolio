@@ -48,6 +48,9 @@ export default function Contact({ darkMode }) {
   const muted   = darkMode ? '#94a3b8' : '#64748b'
   const cardBg  = darkMode ? 'rgba(255,255,255,0.06)' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.13)'
+  const actionColors = darkMode
+    ? { '#6c63ff': '#6c63ff', '#0ea5e9': '#0ea5e9', '#0084ff': '#0084ff' }
+    : { '#6c63ff': '#5b4acb', '#0ea5e9': '#0369a1', '#0084ff': '#0759a6' }
 
   const inputStyle = {
     width: '100%', padding: '14px 16px', borderRadius: 10,
@@ -142,7 +145,7 @@ export default function Contact({ darkMode }) {
                   <div style={{ fontSize: 30, lineHeight: 1, marginBottom: 10 }}>{icon}</div>
                   <p style={{ fontSize: 13, fontWeight: 700, color: strong, marginBottom: 4 }}>{label}</p>
                   <p style={{ fontSize: 12, color: muted, marginBottom: 10 }}>{value}</p>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color: actionColors[color] }}>
                     {action} <FiArrowRight size={12} />
                   </div>
                 </motion.a>
@@ -170,7 +173,7 @@ export default function Contact({ darkMode }) {
               {/* Name */}
               <div style={{ position: 'relative' }}>
                 <label style={{ position: 'absolute', top: -9, left: 12, fontSize: 11, fontWeight: 600, color: muted,
-                  background: darkMode ? '#020818' : '#fafafa', padding: '0 4px', pointerEvents: 'none' }}>
+                  background: darkMode ? '#020818' : '#ffffff', padding: '0 4px', pointerEvents: 'none' }}>
                   Name
                 </label>
                 <input type="text" name="name" value={form.name} onChange={handleChange}
@@ -182,7 +185,7 @@ export default function Contact({ darkMode }) {
               {/* Email */}
               <div style={{ position: 'relative' }}>
                 <label style={{ position: 'absolute', top: -9, left: 12, fontSize: 11, fontWeight: 600, color: muted,
-                  background: darkMode ? '#020818' : '#fafafa', padding: '0 4px', pointerEvents: 'none' }}>
+                  background: darkMode ? '#020818' : '#ffffff', padding: '0 4px', pointerEvents: 'none' }}>
                   Your Email
                 </label>
                 <input type="email" name="mail" value={form.mail} onChange={handleChange}
@@ -194,7 +197,7 @@ export default function Contact({ darkMode }) {
               {/* Message */}
               <div style={{ position: 'relative' }}>
                 <label style={{ position: 'absolute', top: -9, left: 12, fontSize: 11, fontWeight: 600, color: muted,
-                  background: darkMode ? '#020818' : '#fafafa', padding: '0 4px', pointerEvents: 'none' }}>
+                  background: darkMode ? '#020818' : '#ffffff', padding: '0 4px', pointerEvents: 'none' }}>
                   Project / Message
                 </label>
                 <textarea name="project" value={form.project} onChange={handleChange}
@@ -239,7 +242,7 @@ export default function Contact({ darkMode }) {
           </div>
         </div>
       </div>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}} input::placeholder,textarea::placeholder{color:${darkMode?'#475569':'#94a3b8'}}`}</style>
+      <style>{`@keyframes spin{to{transform:rotate(360deg)}} input::placeholder,textarea::placeholder{color:${darkMode?'#475569':'#64748b'}}`}</style>
     </section>
   )
 }

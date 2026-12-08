@@ -360,6 +360,7 @@ export default function Projects({ darkMode }) {
 
   const strong  = darkMode ? '#f1f5f9' : '#0f172a'
   const muted   = darkMode ? '#94a3b8' : '#64748b'
+  const accent  = darkMode ? '#a78bfa' : '#5b4acb'
   const cardBg  = darkMode ? '#0b1628' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.15)'
 
@@ -474,7 +475,7 @@ export default function Projects({ darkMode }) {
                       <span key={ti} style={{
                         fontSize: 10, padding: '4px 9px', borderRadius: 99, fontWeight: 600,
                         background: darkMode ? 'rgba(108,99,255,0.18)' : 'rgba(108,99,255,0.09)',
-                        color: '#a78bfa', border: `1px solid ${darkMode ? 'rgba(108,99,255,0.3)' : 'rgba(108,99,255,0.2)'}`,
+                        color: accent, border: `1px solid ${darkMode ? 'rgba(108,99,255,0.3)' : 'rgba(108,99,255,0.2)'}`,
                       }}>{tag}</span>
                     ))}
                   </div>
@@ -490,7 +491,7 @@ export default function Projects({ darkMode }) {
                           fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 7,
                           border: 'none', cursor: 'pointer',
                           background: project.demo ? 'linear-gradient(135deg,#6c63ff,#a78bfa)' : 'rgba(108,99,255,0.12)',
-                          color: project.demo ? '#fff' : '#a78bfa',
+                          color: project.demo ? '#fff' : accent,
                           outline: project.demo ? 'none' : '1px solid rgba(108,99,255,0.25)',
                           transition: 'transform 0.2s',
                         }}
@@ -509,7 +510,7 @@ export default function Projects({ darkMode }) {
                           fontSize: 11, fontWeight: 700, padding: '4px 10px', borderRadius: 7,
                           border: '1px solid rgba(108,99,255,0.2)',
                           background: 'rgba(108,99,255,0.06)',
-                          color: '#a78bfa', cursor: 'pointer',
+                          color: accent, cursor: 'pointer',
                           transition: 'all 0.2s',
                         }}
                         onMouseEnter={e => { e.currentTarget.style.background='rgba(108,99,255,0.2)'; e.currentTarget.style.transform='scale(1.05)' }}

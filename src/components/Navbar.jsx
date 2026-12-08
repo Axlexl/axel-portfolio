@@ -20,8 +20,8 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
   const navBg = scrolled
     ? darkMode
       ? 'rgba(2,8,24,0.92)'
-      : 'rgba(255,255,255,0.92)'
-    : 'transparent'
+      : 'rgba(247,248,252,0.92)'
+    : darkMode ? 'transparent' : 'rgba(247,248,252,0.82)'
 
   const navBorder = scrolled
     ? darkMode ? 'rgba(255,255,255,0.06)' : 'rgba(108,99,255,0.12)'
@@ -42,7 +42,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
         padding: '0 24px',
         background: navBg,
         borderBottom: `1px solid ${navBorder}`,
-        backdropFilter: scrolled ? 'blur(20px)' : 'none',
+        backdropFilter: scrolled || !darkMode ? 'blur(20px)' : 'none',
         transition: 'background 0.3s, border-color 0.3s, backdrop-filter 0.3s',
       }}
     >
@@ -93,11 +93,11 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
                 padding: '6px 14px', borderRadius: 8,
                 fontSize: 13, fontWeight: active ? 600 : 500,
                 color: active
-                  ? '#a78bfa'
+                  ? darkMode ? '#a78bfa' : '#5b4acb'
                   : darkMode ? '#94a3b8' : '#64748b',
                 transition: 'color 0.2s',
               }}
-              onMouseEnter={e => { if (!active) e.currentTarget.style.color = '#6c63ff' }}
+              onMouseEnter={e => { if (!active) e.currentTarget.style.color = darkMode ? '#6c63ff' : '#5b4acb' }}
               onMouseLeave={e => { if (!active) e.currentTarget.style.color = darkMode ? '#94a3b8' : '#64748b' }}
             >
               {label}
@@ -152,7 +152,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
               width: 30, height: 30, borderRadius: 8, border: 'none', cursor: 'pointer',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               background: darkMode ? 'rgba(108,99,255,0.35)' : 'transparent',
-              color: darkMode ? '#a78bfa' : '#94a3b8',
+              color: darkMode ? '#a78bfa' : '#64748b',
               transition: 'all 0.2s',
             }}
           >
