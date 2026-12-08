@@ -3,7 +3,7 @@ export const personalInfo = {
   title: '3rd Year Information Technology Student',
   bio: 'Aspiring developer who loves building innovative and meaningful solutions through code. Always learning, always improving.',
   email: 'axelsocobos12@gmail.com',
-  phone: '0994095075',
+  phone: '09129508441',
   location: 'Philippines',
   github: 'https://github.com/Axlexl',
   messenger: 'https://www.messenger.com/e2ee/t/9923001771077896',

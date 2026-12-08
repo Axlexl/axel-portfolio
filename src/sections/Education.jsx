@@ -53,8 +53,8 @@ export default function Education({ darkMode }) {
     setActiveTourIndex(closestIndex)
   }
 
-  const moveTour = direction => {
-    const nextIndex = Math.max(0, Math.min(tourPhotos.length - 1, activeTourIndex + direction))
+  const moveTourTo = index => {
+    const nextIndex = Math.max(0, Math.min(tourPhotos.length - 1, index))
     const carousel = tourCarousel.current
     const slide = carousel?.children[nextIndex]
     if (!carousel || !slide) return
@@ -67,9 +67,16 @@ export default function Education({ darkMode }) {
     carousel.scrollTo({ left: carousel.scrollLeft + centerOffset, behavior: 'smooth' })
   }
 
-  const openTourPhoto = index => {
-    setSelectedTourIndex(index)
-    tourPhotoDialog.current?.showModal()
+  const moveTour = direction => moveTourTo(activeTourIndex + direction)
+
+  const handleTourPhotoClick = index => {
+    if (index === activeTourIndex) {
+      setSelectedTourIndex(index)
+      tourPhotoDialog.current?.showModal()
+      return
+    }
+
+    moveTourTo(index)
   }
 
   return (
@@ -218,12 +225,12 @@ export default function Education({ darkMode }) {
                 <button
                   key={`${number}-${src}`}
                   type="button"
-                  onClick={() => openTourPhoto(index)}
-                  aria-label={`View industry tour photo ${number}`}
+                  onClick={() => handleTourPhotoClick(index)}
+                  aria-label={`Show industry tour photo ${number}`}
                   className={`tour-carousel-slide${activeTourIndex === index ? ' is-active' : ''}`}
                   style={{
                     display: 'block', overflow: 'hidden', borderRadius: 14, padding: 0,
-                    cursor: 'zoom-in',
+                    cursor: 'pointer',
                     background: darkMode ? 'rgba(255,255,255,0.05)' : '#f1f3f9',
                     border: `1px solid ${cardBdr}`,
                   }}
@@ -298,6 +305,9 @@ export default function Education({ darkMode }) {
           ref={tourPhotoDialog}
           aria-label="Tour photo"
           className="tour-photo-dialog"
+          onKeyDown={event => {
+            if (event.key === 'Escape') tourPhotoDialog.current?.close()
+          }}
           onCancel={event => {
             event.preventDefault()
             tourPhotoDialog.current?.close()
