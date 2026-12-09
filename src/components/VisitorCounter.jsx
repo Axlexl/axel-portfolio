@@ -1,6 +1,6 @@
 export default function VisitorCounter({ darkMode }) {
   const counterUrl =
-    'https://hits.sh/axlexl.github.io/axel-portfolio.svg' +
+    'https://hits.sh/axel-portfolio-fawn-vercel-app.svg' +
     '?label=visitors&style=flat-square&labelColor=' +
     (darkMode ? '020818' : 'f7f8fc') +
     '&color=6c63ff'

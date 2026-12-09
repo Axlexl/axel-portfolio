@@ -102,8 +102,9 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
                     transition={{ duration: 0.25 }}
                     style={{
                       position: 'absolute', bottom: 0, left: 8, right: 8,
-                      height: 2, borderRadius: 2,
+                      height: 3, borderRadius: 3,
                       background: 'linear-gradient(90deg,#6c63ff,#a78bfa)',
+                      boxShadow: '0 0 8px rgba(108,99,255,0.9), 0 0 16px rgba(167,139,250,0.65)',
                     }}
                   />
                 )}

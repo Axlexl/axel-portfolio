@@ -37,18 +37,22 @@ function App() {
   useEffect(() => {
     if (!showContent) return
     const ids = ['home','about','skills','projects','experience','education','contact']
-    const obs = []
-    ids.forEach(id => {
-      const el = document.getElementById(id)
-      if (!el) return
-      const o = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection(id) },
-        { threshold: 0.25, rootMargin: '-64px 0px -64px 0px' }
-      )
-      o.observe(el)
-      obs.push({ o, el })
-    })
-    return () => obs.forEach(({ o, el }) => o.unobserve(el))
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.35
+      const current = ids.reduce((active, id) => {
+        const section = document.getElementById(id)
+        return section && section.getBoundingClientRect().top <= marker ? id : active
+      }, ids[0])
+      setActiveSection(current)
+    }
+
+    updateActiveSection()
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
   }, [showContent])
 
   /* Navbar scroll shrink */

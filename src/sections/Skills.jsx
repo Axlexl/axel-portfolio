@@ -8,38 +8,33 @@ import {
 } from 'react-icons/si'
 
 const frontend = [
-  { name:'HTML',         level:'Advanced',     icon:SiHtml5,       color:'#e34f26' },
-  { name:'CSS',          level:'Advanced',     icon:SiCss,         color:'#1572b6' },
-  { name:'JavaScript',   level:'Intermediate', icon:SiJavascript,  color:'#f7df1e' },
-  { name:'React.js',     level:'Intermediate', icon:SiReact,       color:'#61dafb' },
-  { name:'Vite',         level:'Intermediate', icon:SiVite,        color:'#646cff' },
-  { name:'Tailwind CSS', level:'Intermediate', icon:SiTailwindcss, color:'#06b6d4' },
+  { name:'HTML',         icon:SiHtml5,       color:'#e34f26' },
+  { name:'CSS',          icon:SiCss,         color:'#1572b6' },
+  { name:'JavaScript',   icon:SiJavascript,  color:'#f7df1e' },
+  { name:'React.js',     icon:SiReact,       color:'#61dafb' },
+  { name:'Vite',         icon:SiVite,        color:'#646cff' },
+  { name:'Tailwind CSS', icon:SiTailwindcss, color:'#06b6d4' },
 ]
 
 const backend = [
-  { name:'Node.js',    level:'Intermediate', icon:SiNodedotjs, color:'#3c873a' },
-  { name:'Express.js', level:'Intermediate', icon:SiExpress,   color:'#94a3b8' },
-  { name:'MySQL',      level:'Intermediate', icon:SiMysql,     color:'#4479a1' },
-  { name:'Java',       level:'Basic',        icon:SiOpenjdk,   color:'#ea2d2e' },
-  { name:'C++',        level:'Basic',        icon:SiCplusplus, color:'#00599c' },
+  { name:'Node.js',    icon:SiNodedotjs, color:'#3c873a' },
+  { name:'Express.js', icon:SiExpress,   color:'#94a3b8' },
+  { name:'MySQL',      icon:SiMysql,     color:'#4479a1' },
+  { name:'Java',       icon:SiOpenjdk,   color:'#ea2d2e' },
+  { name:'C++',        icon:SiCplusplus, color:'#00599c' },
 ]
 
 const mobile = [
-  { name:'React Native', level:'Intermediate', icon:SiReact, color:'#61dafb' },
-  { name:'Expo',         level:'Intermediate', icon:SiExpo,  color:'#ffffff' },
+  { name:'React Native', icon:SiReact, color:'#61dafb' },
+  { name:'Expo',         icon:SiExpo,  color:'#ffffff' },
 ]
 
 const desktop = [
-  { name:'Electron', level:'Intermediate', icon:SiElectron, color:'#47848f' },
-  { name:'C#',       level:'Basic',        icon:SiDotnet,   color:'#9b4993' },
+  { name:'Electron', icon:SiElectron, color:'#47848f' },
+  { name:'C#',       icon:SiDotnet,   color:'#9b4993' },
 ]
 
-const levelColor = { Advanced:'#0ea5e9', Intermediate:'#6c63ff', Basic:'#f59e0b' }
-const lightLevelColor = { Advanced:'#0369a1', Intermediate:'#5b4acb', Basic:'#b45309' }
-
-function SkillItem({ name, level, icon:Icon, color, darkMode, delay, inView }) {
-  const lc = levelColor[level] || '#6c63ff'
-  const levelTextColor = darkMode ? lc : lightLevelColor[level] || '#5b4acb'
+function SkillItem({ name, icon:Icon, color, darkMode, delay, inView }) {
   const iconColor = !darkMode && color === '#ffffff' ? '#334155' : color
   return (
     <motion.div
@@ -63,11 +58,8 @@ function SkillItem({ name, level, icon:Icon, color, darkMode, delay, inView }) {
       </div>
       <div style={{ flex:1, minWidth:0 }}>
         <p style={{ fontSize:13,fontWeight:600,lineHeight:1.2,
-          color: darkMode?'#e2e8f0':'#1e293b', marginBottom:2 }}>{name}</p>
-        <p style={{ fontSize:11,color:levelTextColor,fontWeight:600 }}>{level}</p>
+          color: darkMode?'#e2e8f0':'#1e293b' }}>{name}</p>
       </div>
-      <div style={{ width:8,height:8,borderRadius:'50%',flexShrink:0,
-        background:lc, boxShadow:`0 0 7px ${lc}` }}/>
     </motion.div>
   )
 }
@@ -126,7 +118,7 @@ export default function Skills({ darkMode }) {
             What I Know
           </p>
           <h2 style={{ fontSize:36,fontWeight:900,color:strong,lineHeight:1,marginBottom:10 }}>Skills</h2>
-          <p style={{ fontSize:14,color:muted }}>My technical level</p>
+          <p style={{ fontSize:14,color:muted }}>Technologies I work with</p>
         </motion.div>
 
         {/* Row 1: Frontend + Backend */}
@@ -149,18 +141,6 @@ export default function Skills({ darkMode }) {
             baseDelay={0.4} accentColor="#f59e0b" slideDir="right"/>
         </div>
 
-        {/* Legend */}
-        <motion.div
-          initial={{ opacity:0 }} animate={inView?{opacity:1}:{}} transition={{ delay:0.6 }}
-          style={{ display:'flex', justifyContent:'center', gap:24, marginTop:32, flexWrap:'wrap' }}
-        >
-          {Object.entries(levelColor).map(([label,color])=>(
-            <div key={label} style={{ display:'flex',alignItems:'center',gap:7 }}>
-              <div style={{ width:8,height:8,borderRadius:'50%',background:color,boxShadow:`0 0 6px ${color}` }}/>
-              <span style={{ fontSize:12,fontWeight:600,color:muted }}>{label}</span>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   )
