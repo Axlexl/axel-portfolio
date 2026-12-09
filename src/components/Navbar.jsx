@@ -55,16 +55,6 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
           flexShrink: 0,
         }}
       >
-        <div style={{
-          width: 36, height: 36, borderRadius: 10,
-          background: 'linear-gradient(135deg,#6c63ff,#a78bfa)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: '#fff', fontWeight: 900, fontSize: 14,
-          boxShadow: '0 4px 14px rgba(108,99,255,0.4)',
-          flexShrink: 0,
-        }}>
-          &lt;/&gt;
-        </div>
         <span style={{
           fontWeight: 700, fontSize: 15,
           background: 'linear-gradient(135deg,#6c63ff,#a78bfa)',

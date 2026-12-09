@@ -1,5 +1,5 @@
 export const personalInfo = {
-  name: 'Axel Socobos',
+  name: 'Axelroy Socobos',
   title: '3rd Year Information Technology Student',
   bio: 'Aspiring developer who loves building innovative and meaningful solutions through code. Always learning, always improving.',
   email: 'axelsocobos12@gmail.com',

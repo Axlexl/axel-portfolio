@@ -12,6 +12,7 @@ import Projects from './sections/Projects'
 import Experience from './sections/Experience'
 import Education from './sections/Education'
 import Contact from './sections/Contact'
+import BackToTop from './components/BackToTop'
 
 function App() {
   const [loading,      setLoading]      = useState(true)
@@ -152,6 +153,7 @@ function App() {
               <Education  darkMode={darkMode} />
               <Contact    darkMode={darkMode} />
             </main>
+            <BackToTop darkMode={darkMode} />
           </motion.div>
         )}
       </AnimatePresence>
