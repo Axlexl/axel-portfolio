@@ -4,7 +4,7 @@ export const personalInfo = {
   bio: 'Aspiring developer who loves building innovative and meaningful solutions through code. Always learning, always improving.',
   email: 'axelsocobos12@gmail.com',
   phone: '09129508441',
-  location: 'Philippines',
+  location: 'Cebu, Philippines',
   github: 'https://github.com/Axlexl',
   messenger: 'https://www.messenger.com/e2ee/t/9923001771077896',
   facebook: 'https://www.facebook.com/profile.php?id=61596712027670',

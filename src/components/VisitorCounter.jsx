@@ -10,7 +10,7 @@ export default function VisitorCounter({ darkMode }) {
       aria-label="Website visitor count"
       style={{
         display: 'flex',
-        justifyContent: 'center',
+        justifyContent: 'flex-end',
         marginTop: 56,
         paddingTop: 24,
         borderTop: `1px solid ${darkMode ? 'rgba(255,255,255,0.07)' : 'rgba(108,99,255,0.1)'}`,

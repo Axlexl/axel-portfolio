@@ -9,9 +9,8 @@ import {
 import { personalInfo } from '../data/portfolioData'
 
 const typingWords = [
+  'Software Developer',
   'Full Stack Developer',
-  'Mobile App Developer',
-  'Desktop Developer',
 ]
 
 const techIcons = [
