@@ -4,6 +4,7 @@ import emailjs from '@emailjs/browser'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { FiMail, FiPhone, FiSend, FiCheck, FiArrowRight, FiAlertCircle } from 'react-icons/fi'
 import { personalInfo } from '../data/portfolioData'
+import VisitorCounter from '../components/VisitorCounter'
 
 // ── EmailJS credentials ──
 const EMAILJS_SERVICE_ID  = 'service_av3glxw'
@@ -241,6 +242,7 @@ export default function Contact({ darkMode }) {
             </motion.form>
           </div>
         </div>
+        <VisitorCounter darkMode={darkMode} />
       </div>
       <style>{`@keyframes spin{to{transform:rotate(360deg)}} input::placeholder,textarea::placeholder{color:${darkMode?'#475569':'#64748b'}}`}</style>
     </section>
