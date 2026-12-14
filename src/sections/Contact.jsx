@@ -94,7 +94,7 @@ export default function Contact({ darkMode }) {
   }
 
   return (
-    <section id="contact" style={{ padding: '80px 24px' }}>
+    <section id="contact" style={{ padding: '80px 24px 32px' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto' }} ref={ref}>
 
         {/* Header */}

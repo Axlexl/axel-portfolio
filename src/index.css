@@ -143,6 +143,239 @@ textarea:focus-visible {
 }
 .hidden { display: none !important; }
 
+.cebu-tour-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+  gap: 32px;
+  align-items: center;
+  padding: clamp(24px, 4vw, 42px);
+  margin-bottom: 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  transition: filter 0.3s ease;
+}
+
+.cebu-tour-feature:hover {
+  filter: drop-shadow(0 0 18px rgba(108, 99, 255, 0.32));
+}
+
+.cebu-tour-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cebu-tour-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cebu-tour-copy h3 {
+  max-width: 430px;
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.cebu-tour-description {
+  max-width: 460px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.cebu-tour-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 12px;
+}
+
+.cebu-tour-stats strong {
+  margin-right: 4px;
+  font-size: 15px;
+}
+
+.cebu-tour-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  aspect-ratio: 1.48;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: #10182b;
+  cursor: pointer;
+  text-align: left;
+  transition: filter 0.3s ease;
+}
+
+.cebu-tour-featured-visit {
+  min-width: 0;
+}
+
+.cebu-tour-cover-slide {
+  position: absolute;
+  inset: 0;
+}
+
+.cebu-tour-cover:hover,
+.cebu-tour-cover:focus-visible {
+  filter: drop-shadow(0 0 16px rgba(108, 99, 255, 0.65));
+}
+
+.cebu-tour-cover::after {
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent, rgba(2, 8, 24, 0.85));
+  content: '';
+}
+
+.cebu-tour-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cebu-tour-cover:hover img {
+  transform: scale(1.04);
+}
+
+.cebu-tour-cover-caption {
+  position: absolute;
+  z-index: 1;
+  right: 20px;
+  bottom: 18px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+
+.cebu-tour-cover-caption span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cebu-tour-cover-caption strong {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cebu-tour-featured-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 12px;
+}
+
+.cebu-tour-featured-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(167, 139, 250, 0.38);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cebu-tour-featured-dot.is-active {
+  width: 22px;
+  background: #a78bfa;
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.75);
+}
+
+.cebu-tour-featured-dot:hover {
+  background: #c4b5fd;
+  box-shadow: 0 0 12px rgba(108, 99, 255, 0.7);
+}
+
+.cebu-tour-stops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-bottom: 64px;
+}
+
+.cebu-tour-stop {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: 16px;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cebu-tour-stop:hover,
+.cebu-tour-stop:focus-visible {
+  box-shadow: 0 0 24px rgba(108, 99, 255, 0.22);
+}
+
+.cebu-tour-stop:hover::before,
+.cebu-tour-stop:focus-visible::before {
+  opacity: 1;
+}
+
+.cebu-tour-stop:hover::after,
+.cebu-tour-stop:focus-visible::after {
+  box-shadow:
+    0 0 0 1px rgba(167, 139, 250, 0.8),
+    0 0 20px 5px rgba(108, 99, 255, 0.55),
+    0 0 48px 12px rgba(108, 99, 255, 0.3);
+}
+
+.cebu-tour-stop img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.55;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+  transition: transform 0.4s ease;
+}
+
+.cebu-tour-stop:hover img {
+  transform: scale(1.04);
+}
+
+.cebu-tour-stop-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 15px 16px;
+  border-radius: 0 0 15px 15px;
+}
+
+.cebu-tour-stop-details strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cebu-tour-stop-details > span {
+  font-size: 11px;
+}
+
 .industry-visits-dialog::backdrop {
   background: rgba(2, 8, 24, 0.72);
   backdrop-filter: blur(4px);
@@ -218,25 +451,6 @@ textarea:focus-visible {
   backdrop-filter: blur(12px);
 }
 
-.industry-visits-trigger::before {
-  background: linear-gradient(120deg, #38bdf8, #6c63ff, #ec4899, #a78bfa, #38bdf8);
-  background-size: 250% 250%;
-  opacity: 0.9;
-  animation: industry-border-shift 5s ease-in-out infinite;
-}
-
-.industry-visits-trigger::after {
-  box-shadow:
-    0 0 0 1px rgba(108, 99, 255, 0.24),
-    0 0 14px 3px rgba(108, 99, 255, 0.2),
-    0 0 28px 5px rgba(56, 189, 248, 0.1);
-}
-
-@keyframes industry-border-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
 .light-mode-effects {
   position: fixed;
   inset: 0;
@@ -282,7 +496,39 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .light-mode-effects::before,
   .light-mode-effects::after,
-  .industry-visits-trigger::before {
+  .cebu-tour-cover img,
+  .cebu-tour-stop img,
+  .cebu-tour-feature,
+  .cebu-tour-cover,
+  .cebu-tour-stop,
+  .cebu-tour-featured-dot {
     animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .cebu-tour-feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px;
+  }
+
+  .cebu-tour-cover {
+    min-height: 220px;
+    aspect-ratio: 1.35;
+  }
+
+  .cebu-tour-cover img {
+    min-height: 220px;
+  }
+
+  .cebu-tour-stops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .cebu-tour-stop-details {
+    padding: 12px;
   }
 }

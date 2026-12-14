@@ -54,7 +54,7 @@ export default function MobileDrawer({ darkMode, setDarkMode, activeSection, dra
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div>
-                <p style={{ fontSize: 13, fontWeight: 700, color: darkMode ? '#a78bfa' : '#5b4acb' }}>Axelroy Socobos</p>
+                <p style={{ fontSize: 13, fontWeight: 700, color: darkMode ? '#a78bfa' : '#5b4acb' }}>axs.dv</p>
                 <p style={{ fontSize: 10, color: muted }}>3rd Year IT Student</p>
               </div>
             </div>

@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi'
-import { personalInfo } from '../data/portfolioData'
 
 const navLinks = [
   { id: 'home',       label: 'Home' },
@@ -60,7 +59,7 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
           background: 'linear-gradient(135deg,#6c63ff,#a78bfa)',
           WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
         }}>
-          {personalInfo.name}
+          axs.dv
         </span>
       </button>
 
