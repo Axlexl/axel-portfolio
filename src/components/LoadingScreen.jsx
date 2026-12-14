@@ -5,10 +5,29 @@ const LOADING_DURATION = 1500
 
 export default function LoadingScreen({ onComplete }) {
   const [exiting, setExiting] = useState(false)
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
-    const timer = setTimeout(() => setExiting(true), LOADING_DURATION)
-    return () => clearTimeout(timer)
+    const startedAt = performance.now()
+    let frame
+    let exitTimer
+
+    const updateProgress = now => {
+      const nextProgress = Math.max(0, Math.min(((now - startedAt) / LOADING_DURATION) * 100, 100))
+      setProgress(nextProgress)
+
+      if (nextProgress < 100) {
+        frame = requestAnimationFrame(updateProgress)
+      } else {
+        exitTimer = setTimeout(() => setExiting(true), 120)
+      }
+    }
+
+    frame = requestAnimationFrame(updateProgress)
+    return () => {
+      cancelAnimationFrame(frame)
+      clearTimeout(exitTimer)
+    }
   }, [])
 
   return (
@@ -78,25 +97,43 @@ export default function LoadingScreen({ onComplete }) {
           Portfolio
         </p>
 
-        <div style={{
+        <div
+          role="progressbar"
+          aria-label="Portfolio loading progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+          style={{
           height: 3,
           overflow: 'hidden',
           borderRadius: 999,
           background: 'rgba(255,255,255,0.1)',
         }}>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ duration: LOADING_DURATION / 1000, ease: 'easeInOut' }}
+          <div
             style={{
-              width: '100%',
+              width: `${progress}%`,
               height: '100%',
               borderRadius: 'inherit',
               background: 'linear-gradient(90deg, #6c63ff, #a78bfa)',
               boxShadow: '0 0 16px rgba(108,99,255,0.65)',
-              transformOrigin: 'left',
+              transition: 'width 80ms linear',
             }}
           />
+        </div>
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          marginTop: 10,
+          color: 'rgba(203,213,225,0.55)',
+          fontSize: 10,
+          fontWeight: 600,
+          letterSpacing: '0.12em',
+          fontVariantNumeric: 'tabular-nums',
+        }}>
+          <span>LOADING</span>
+          <span aria-hidden="true" style={{ color: '#c4b5fd' }}>
+            {Math.round(progress)}%
+          </span>
         </div>
       </motion.div>
     </motion.div>
