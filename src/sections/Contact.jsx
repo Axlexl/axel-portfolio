@@ -111,7 +111,7 @@ export default function Contact({ darkMode }) {
             Contact Me
           </h2>
           <p style={{ fontSize: 14, color: muted }}>
-            I'm open to collaborations, freelance work, and opportunities.
+            Looking for internship opportunities · Available for freelance projects · Open for commissions
           </p>
         </motion.div>
 

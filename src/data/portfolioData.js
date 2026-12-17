@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: 'Axelroy Socobos',
-  title: '3rd Year Information Technology Student',
-  bio: 'Aspiring developer who loves building innovative and meaningful solutions through code. Always learning, always improving.',
+  title: 'Information Technology Student & Software Developer',
+  bio: 'Third-year IT student and software developer seeking internship opportunities while available for freelance projects and commissioned work.',
   email: 'axelsocobos12@gmail.com',
   phone: '09129508441',
   location: 'Davao City, Philippines',

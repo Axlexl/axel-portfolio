@@ -11,6 +11,7 @@ import { personalInfo } from '../data/portfolioData'
 const typingWords = [
   'Software Developer',
   'Full Stack Developer',
+  'IT Intern Candidate',
 ]
 
 const techIcons = [
@@ -256,8 +257,8 @@ export default function Hero({ darkMode }) {
                   border:`1px solid ${darkMode?'rgba(255,255,255,0.1)':'rgba(108,99,255,0.2)'}`,
                   borderRadius:20, padding:'6px 14px',
                   backdropFilter:'blur(12px)', boxShadow:'0 4px 16px rgba(0,0,0,0.2)' }}>
-                <span style={{ width:8, height:8, borderRadius:'50%', background:'#0ea5e9', boxShadow:'0 0 8px #0ea5e9' }}/>
-                <span style={{ fontSize:11, fontWeight:700, color: darkMode?'#e2e8f0':'#1a1a2e' }}>Available</span>
+                <span style={{ width:8, height:8, borderRadius:'50%', background:'#22c55e', boxShadow:'0 0 8px #22c55e' }}/>
+                <span style={{ fontSize:11, fontWeight:700, color: darkMode?'#e2e8f0':'#1a1a2e' }}>Open for Work</span>
               </motion.div>
 
               {/* 3rd Year IT badge */}
