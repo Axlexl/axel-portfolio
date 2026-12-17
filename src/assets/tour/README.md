@@ -18,4 +18,4 @@ Use `Company Name tour(1).jpg`, `Company Name tour(2).jpg`, and so on to group
 multiple photos under one company. JPG, PNG, WebP, AVIF, and GIF images are
 supported. Generic trip photos can use names like `tour1.jpg` or `tour2.png`;
 they appear together as "Cebu Tour Moments". The `certi.jpg` certificate image
-is intentionally not included in the photo gallery.
+is displayed separately in the Education section, not in the tour photo gallery.

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { FiBook, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiX } from 'react-icons/fi'
+import { FiAward, FiBook, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiX } from 'react-icons/fi'
 import { education } from '../data/portfolioData'
+import certificateImage from '../assets/tour/certi.jpg'
 
 const tourPhotos = Object.entries(import.meta.glob(
   '../assets/tour/*.{jpg,jpeg,png,webp,avif,gif}',
@@ -148,6 +149,38 @@ export default function Education({ darkMode }) {
             <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>Education</h2>
           </div>
         </motion.div>
+
+        <motion.article
+          initial={{ opacity: 0, y: 28 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.08, duration: 0.65 }}
+          className="education-certificate"
+          style={{
+            background: darkMode
+              ? 'linear-gradient(120deg, rgba(13,25,48,0.98), rgba(20,25,54,0.94))'
+              : 'linear-gradient(120deg, #fff, #f3f4ff)',
+            border: `1px solid ${cardBdr}`,
+          }}
+        >
+          <div className="education-certificate-copy">
+            <p className="cebu-tour-eyebrow"><FiAward size={14} /> Certificate</p>
+            <h3 style={{ color: strong }}>Certificate of Completion</h3>
+            <p style={{ color: muted }}>
+              Recognized for completing the educational tour in Cebu, visiting companies and learning from industry professionals.
+            </p>
+            <span style={{ color: accent }}>Cebu Educational Tour · November 2026</span>
+          </div>
+          <a
+            className="education-certificate-image"
+            href={certificateImage}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open certificate of completion in a new tab"
+          >
+            <img src={certificateImage} alt="Certificate of completion for Axelroy Socobos's Cebu educational tour" />
+            <span>View full-size certificate</span>
+          </a>
+        </motion.article>
 
         <motion.div
           initial={{ opacity: 0, y: 28 }}
