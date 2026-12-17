@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PuzzleText from '../components/PuzzleText'
 import { FiCode } from 'react-icons/fi'
 import {
   SiHtml5, SiCss, SiJavascript, SiReact, SiVite, SiTailwindcss,
@@ -117,7 +118,9 @@ export default function Skills({ darkMode }) {
           <p style={{ fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.15em',color:'#6c63ff',marginBottom:8 }}>
             What I Know
           </p>
-          <h2 style={{ fontSize:36,fontWeight:900,color:strong,lineHeight:1,marginBottom:10 }}>Skills</h2>
+          <h2 style={{ fontSize:36,fontWeight:900,color:strong,lineHeight:1,marginBottom:10 }}>
+            <PuzzleText text="Skills" active={inView} />
+          </h2>
           <p style={{ fontSize:14,color:muted }}>Technologies I work with</p>
         </motion.div>
 

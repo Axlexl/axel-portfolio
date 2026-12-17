@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PuzzleText from '../components/PuzzleText'
 import { FiAward, FiBook, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiX } from 'react-icons/fi'
 import { education } from '../data/portfolioData'
 import certificateImage from '../assets/tour/certi.jpg'
@@ -146,7 +147,9 @@ export default function Education({ darkMode }) {
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6c63ff', marginBottom: 2 }}>
               Academic Background
             </p>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>Education</h2>
+            <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>
+              <PuzzleText text="Education" active={inView} />
+            </h2>
           </div>
         </motion.div>
 

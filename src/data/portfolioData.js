@@ -6,7 +6,6 @@ export const personalInfo = {
   phone: '09129508441',
   location: 'Davao City, Philippines',
   github: 'https://github.com/Axlexl',
-  messenger: 'https://www.messenger.com/e2ee/t/9923001771077896',
   facebook: 'https://www.facebook.com/profile.php?id=61596712027670',
   instagram: 'https://www.instagram.com/ax.s069/',
   linkedin: '',

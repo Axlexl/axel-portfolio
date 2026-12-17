@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PuzzleText from '../components/PuzzleText'
 import { FiBriefcase, FiArrowRight, FiPlay, FiX, FiExternalLink, FiLock, FiMail, FiZoomIn } from 'react-icons/fi'
 import { projects } from '../data/portfolioData'
 import { personalInfo } from '../data/portfolioData'
@@ -383,7 +384,9 @@ export default function Projects({ darkMode }) {
               </div>
               <div>
                 <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6c63ff', marginBottom: 2 }}>What I've Built</p>
-                <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>Projects</h2>
+                <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>
+                  <PuzzleText text="Projects" active={inView} />
+                </h2>
               </div>
             </div>
             <button onClick={() => setShowAll(s => !s)}

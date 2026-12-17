@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PuzzleText from '../components/PuzzleText'
 import { FiUser, FiMapPin, FiMail, FiPhone } from 'react-icons/fi'
 import { FaGithub, FaFacebook, FaInstagram } from 'react-icons/fa'
 import { personalInfo } from '../data/portfolioData'
@@ -35,7 +36,9 @@ export default function AboutMe({ darkMode }) {
           </div>
           <div>
             <p style={{ fontSize:11,fontWeight:700,textTransform:'uppercase',letterSpacing:'0.12em',color:'#6c63ff',marginBottom:2 }}>Who I Am</p>
-            <h2 style={{ fontSize:32,fontWeight:900,color:strong,lineHeight:1 }}>About Me</h2>
+            <h2 style={{ fontSize:32,fontWeight:900,color:strong,lineHeight:1 }}>
+              <PuzzleText text="About Me" active={inView} />
+            </h2>
           </div>
         </motion.div>
 

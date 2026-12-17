@@ -2,7 +2,9 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import { useScrollReveal } from '../hooks/useScrollReveal'
-import { FiMail, FiPhone, FiSend, FiCheck, FiArrowRight, FiAlertCircle } from 'react-icons/fi'
+import PuzzleText from '../components/PuzzleText'
+import { FiSend, FiCheck, FiArrowRight, FiAlertCircle, FiMail, FiPhone } from 'react-icons/fi'
+import { FaInstagram } from 'react-icons/fa'
 import { personalInfo } from '../data/portfolioData'
 import VisitorCounter from '../components/VisitorCounter'
 
@@ -13,28 +15,25 @@ const EMAILJS_PUBLIC_KEY  = 'HurUfgJXeyW3JE2Ve'
 
 const talkCards = [
   {
-    icon: '📧',
+    icon: FiMail,
     label: 'Email',
     value: personalInfo.email,
     action: 'Email me',
     href: `mailto:${personalInfo.email}`,
-    color: '#6c63ff',
   },
   {
-    icon: '📞',
+    icon: FiPhone,
     label: 'Phone Number',
     value: personalInfo.phone,
     action: 'Call me',
     href: `tel:${personalInfo.phone}`,
-    color: '#0ea5e9',
   },
   {
-    icon: '💬',
-    label: 'Messenger',
-    value: 'Message me on Messenger',
-    action: 'Message me',
-    href: personalInfo.messenger,
-    color: '#0084ff',
+    icon: FaInstagram,
+    label: 'Instagram',
+    value: 'Follow or message me',
+    action: 'Open Instagram',
+    href: personalInfo.instagram,
   },
 ]
 
@@ -49,10 +48,6 @@ export default function Contact({ darkMode }) {
   const muted   = darkMode ? '#94a3b8' : '#64748b'
   const cardBg  = darkMode ? 'rgba(255,255,255,0.06)' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.13)'
-  const actionColors = darkMode
-    ? { '#6c63ff': '#6c63ff', '#0ea5e9': '#0ea5e9', '#0084ff': '#0084ff' }
-    : { '#6c63ff': '#5b4acb', '#0ea5e9': '#0369a1', '#0084ff': '#0759a6' }
-
   const inputStyle = {
     width: '100%', padding: '14px 16px', borderRadius: 10,
     border: `1.5px solid ${darkMode ? 'rgba(255,255,255,0.1)' : '#e2e8f0'}`,
@@ -102,13 +97,13 @@ export default function Contact({ darkMode }) {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 52 }}
+          style={{ textAlign: 'left', marginBottom: 44 }}
         >
           <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.15em', color: '#6c63ff', marginBottom: 8 }}>
             Get In Touch
           </p>
           <h2 style={{ fontSize: 36, fontWeight: 900, color: strong, lineHeight: 1, marginBottom: 10 }}>
-            Contact Me
+            <PuzzleText text="Contact Me" active={inView} />
           </h2>
           <p style={{ fontSize: 14, color: muted }}>
             Looking for internship opportunities · Available for freelance projects · Open for commissions
@@ -116,19 +111,19 @@ export default function Contact({ darkMode }) {
         </motion.div>
 
         {/* Two columns */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 40, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(280px,1fr))', gap: 24, alignItems: 'start' }}>
 
           {/* LEFT — Talk to me */}
           <div>
             <motion.p
               initial={{ opacity: 0, x: -20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.1 }}
-              style={{ fontSize: 15, fontWeight: 700, color: strong, marginBottom: 20, textAlign: 'center' }}>
-              Talk to me
+              style={{ fontSize: 13, fontWeight: 700, color: muted, marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+              Direct contact
             </motion.p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-              {talkCards.map(({ icon, label, value, action, href, color }, i) => (
+            <div style={{ display: 'flex', flexDirection: 'column', borderTop: `1px solid ${cardBdr}` }}>
+              {talkCards.map(({ icon: Icon, label, value, action, href }, i) => (
                 <motion.a
                   key={i} href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
@@ -136,17 +131,23 @@ export default function Contact({ darkMode }) {
                   initial={{ opacity: 0, x: -30 }}
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ delay: 0.15 + i * 0.10, duration: 0.45 }}
-                  whileHover={{ y: -4, scale: 1.01 }}
-                  className={`glow-card${!darkMode ? ' glow-light' : ''}`}
-                  style={{ display: 'block', padding: '22px 24px', borderRadius: 16,
-                    background: cardBg, border: `1px solid ${cardBdr}`,
-                    textDecoration: 'none', textAlign: 'center',
-                    boxShadow: darkMode ? '0 4px 20px rgba(0,0,0,0.35)' : '0 4px 20px rgba(108,99,255,0.08)' }}
+                  style={{ display: 'grid', gridTemplateColumns: '44px minmax(0,1fr) auto', alignItems: 'center', gap: 14,
+                    padding: '18px 0', borderBottom: `1px solid ${cardBdr}`,
+                    textDecoration: 'none', transition: 'opacity 0.2s' }}
+                  onMouseEnter={e => { e.currentTarget.style.opacity = '0.72' }}
+                  onMouseLeave={e => { e.currentTarget.style.opacity = '1' }}
                 >
-                  <div style={{ fontSize: 30, lineHeight: 1, marginBottom: 10 }}>{icon}</div>
-                  <p style={{ fontSize: 13, fontWeight: 700, color: strong, marginBottom: 4 }}>{label}</p>
-                  <p style={{ fontSize: 12, color: muted, marginBottom: 10 }}>{value}</p>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color: actionColors[color] }}>
+                  <div style={{ width: 44, height: 44, borderRadius: 12,
+                    display: 'grid', placeItems: 'center',
+                    background: darkMode ? 'rgba(108,99,255,0.12)' : 'rgba(108,99,255,0.08)',
+                    color: '#6c63ff', flexShrink: 0 }}>
+                    <Icon size={18} />
+                  </div>
+                  <div style={{ minWidth: 0 }}>
+                    <p style={{ fontSize: 12, color: muted, marginBottom: 3 }}>{label}</p>
+                    <p style={{ fontSize: 14, fontWeight: 700, color: strong, overflowWrap: 'anywhere' }}>{value}</p>
+                  </div>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, fontWeight: 700, color: '#6c63ff', whiteSpace: 'nowrap' }}>
                     {action} <FiArrowRight size={12} />
                   </div>
                 </motion.a>
@@ -159,17 +160,16 @@ export default function Contact({ darkMode }) {
             <motion.p
               initial={{ opacity: 0, x: 20 }} animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.4, delay: 0.1 }}
-              style={{ fontSize: 15, fontWeight: 700, color: strong, marginBottom: 20, textAlign: 'center' }}>
-              Write me your project
+              style={{ fontSize: 13, fontWeight: 700, color: muted, marginBottom: 14, textTransform: 'uppercase', letterSpacing: '0.12em' }}>
+              Project message
             </motion.p>
 
             <motion.form
               onSubmit={handleSubmit}
               initial={{ opacity: 0, x: 30 }} animate={inView ? { opacity: 1, x: 0 } : {}}
               transition={{ delay: 0.2, duration: 0.5 }}
-              style={{ display: 'flex', flexDirection: 'column', gap: 20, padding: 28, borderRadius: 20,
-                background: cardBg, border: `1px solid ${cardBdr}`,
-                boxShadow: darkMode ? '0 4px 32px rgba(0,0,0,0.25)' : '0 4px 32px rgba(108,99,255,0.08)' }}
+              style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '26px', borderRadius: 16,
+                background: cardBg, border: `1px solid ${cardBdr}` }}
             >
               {/* Name */}
               <div style={{ position: 'relative' }}>

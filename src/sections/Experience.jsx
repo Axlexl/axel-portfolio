@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
+import PuzzleText from '../components/PuzzleText'
 import { MdWorkOutline } from 'react-icons/md'
 import { FiCalendar } from 'react-icons/fi'
 import { experience } from '../data/portfolioData'
@@ -28,7 +29,9 @@ export default function Experience({ darkMode }) {
           </div>
           <div>
             <p style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#6c63ff', marginBottom: 2 }}>My Journey</p>
-            <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>Experience</h2>
+            <h2 style={{ fontSize: 32, fontWeight: 900, color: strong, lineHeight: 1 }}>
+              <PuzzleText text="Experience" active={inView} />
+            </h2>
           </div>
         </motion.div>
 
