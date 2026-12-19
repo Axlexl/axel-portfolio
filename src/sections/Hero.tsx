@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
 import { FaGithub, FaFacebook, FaInstagram } from 'react-icons/fa'
 import { FiArrowRight, FiDownload, FiCalendar, FiCode, FiCpu, FiZap } from 'react-icons/fi'
 import {
@@ -11,7 +12,6 @@ import { personalInfo } from '../data/portfolioData'
 const typingWords = [
   'Software Developer',
   'Full Stack Developer',
-  'IT Intern Candidate',
 ]
 
 const techIcons = [
@@ -37,13 +37,13 @@ const stats = [
 ]
 
 // stagger children — each item waits 120ms after previous
-const container = {
+const container: Variants = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
 }
 const item = {
   hidden: { opacity: 0, y: 28 },
-  show:   { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
+  show:   { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
 }
 
 export default function Hero({ darkMode }) {
@@ -61,8 +61,10 @@ export default function Hero({ darkMode }) {
     } else if (deleting && displayed.length > 0) {
       t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 40)
     } else {
-      setDeleting(false)
-      setWordIndex(i => (i + 1) % typingWords.length)
+      t = setTimeout(() => {
+        setDeleting(false)
+        setWordIndex(i => (i + 1) % typingWords.length)
+      }, 0)
     }
     return () => clearTimeout(t)
   }, [displayed, deleting, wordIndex])
@@ -241,7 +243,12 @@ export default function Hero({ darkMode }) {
                   src="/images/photo.jpg"
                   alt="Axelroy Socobos"
                   style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top center' }}
-                  onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='block' }}
+                  onError={event => {
+                    const image = event.currentTarget
+                    image.style.display = 'none'
+                    const fallback = image.nextElementSibling as HTMLElement | null
+                    if (fallback) fallback.style.display = 'block'
+                  }}
                 />
                 <div style={{ textAlign:'center', display:'none' }}>
                   <div style={{ fontSize:72, lineHeight:1 }}>👨‍💻</div>

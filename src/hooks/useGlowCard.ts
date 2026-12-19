@@ -4,7 +4,7 @@ import { useRef, useCallback } from 'react'
  * Returns { glowRef, onMouseMove, onMouseLeave } to attach to any card.
  * Paints a radial glow that follows the cursor along the card's border.
  */
-export function useGlowCard(darkMode) {
+export function useGlowCard() {
   const glowRef = useRef(null)
 
   const onMouseMove = useCallback(e => {

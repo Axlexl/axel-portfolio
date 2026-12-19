@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import type { RefObject } from 'react'
 
-export function useInView(options = {}) {
-  const ref = useRef(null)
+export function useInView(options: IntersectionObserverInit = {}) {
+  const ref = useRef<HTMLElement>(null)
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
@@ -18,7 +19,7 @@ export function useInView(options = {}) {
     )
     observer.observe(el)
     return () => observer.disconnect()
-  }, [])
+  }, [options])
 
-  return [ref, inView]
+  return [ref, inView] as [RefObject<HTMLElement>, boolean]
 }

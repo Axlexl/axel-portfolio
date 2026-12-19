@@ -1,10 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
+import type { UIEvent } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PuzzleText from '../components/PuzzleText'
 import { FiAward, FiBook, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, FiMapPin, FiX } from 'react-icons/fi'
 import { education } from '../data/portfolioData'
 import certificateImage from '../assets/tour/certi.jpg'
+
+type TourPhoto = {
+  company: string
+  location: string
+  stopNumber: number
+  fileName: string
+  number: number
+  src: string
+}
+
+type TourGroup = {
+  name: string
+  photos: TourPhoto[]
+}
 
 const tourStops = [
   { name: 'MARIOSOFT', location: 'S. Osmena Street, Lapu-Lapu City', aliases: ['MARIOSOFT'] },
@@ -15,7 +30,7 @@ const tourStops = [
   { name: 'PAGASA', location: 'Mactan Airport Road, Lapu-Lapu City', aliases: ['PAGASA'] },
 ]
 
-const findTourStop = companyName => {
+const findTourStop = (companyName: string) => {
   const normalizedName = companyName.toUpperCase()
   const stopIndex = tourStops.findIndex(stop =>
     stop.aliases.some(alias => normalizedName.includes(alias))
@@ -23,11 +38,12 @@ const findTourStop = companyName => {
   return stopIndex >= 0 ? { ...tourStops[stopIndex], number: stopIndex + 1 } : null
 }
 
-const tourPhotos = Object.entries(import.meta.glob(
+const tourPhotoModules = import.meta.glob(
   '../assets/tour/*.{jpg,jpeg,png,webp,avif,gif}',
   { eager: true, import: 'default', query: '?url' },
-))
-  .flatMap(([path, src]) => {
+) as Record<string, string>
+
+const tourPhotos: TourPhoto[] = Object.entries(tourPhotoModules).flatMap(([path, src]) => {
     const fileName = path.split('/').pop() ?? ''
     const name = fileName.replace(/\.[^.]+$/, '')
     if (/^certi$/i.test(name)) return []
@@ -53,7 +69,7 @@ const tourPhotos = Object.entries(import.meta.glob(
   })
   .sort((a, b) => a.stopNumber - b.stopNumber || a.number - b.number || a.fileName.localeCompare(b.fileName))
 
-const tourGroups = Object.values(tourPhotos.reduce((groups, photo) => {
+const tourGroups: TourGroup[] = Object.values(tourPhotos.reduce<Record<string, TourGroup>>((groups, photo) => {
   if (!groups[photo.company]) groups[photo.company] = { name: photo.company, photos: [] }
   groups[photo.company].photos.push(photo)
   return groups
@@ -67,13 +83,13 @@ const featuredTourGroups = tourGroups.filter(group => group.name !== 'Cebu Tour 
 export default function Education({ darkMode }) {
   const [ref, inView] = useScrollReveal(0.05)
   const [activeTourIndex, setActiveTourIndex] = useState(0)
-  const [selectedTourIndex, setSelectedTourIndex] = useState(null)
-  const [selectedTourGroup, setSelectedTourGroup] = useState(null)
+  const [selectedTourIndex, setSelectedTourIndex] = useState<number | null>(null)
+  const [selectedTourGroup, setSelectedTourGroup] = useState<TourGroup | null>(null)
   const [featuredTourIndex, setFeaturedTourIndex] = useState(0)
   const [featuredTourPaused, setFeaturedTourPaused] = useState(false)
-  const industryVisitsDialog = useRef(null)
-  const tourPhotoDialog = useRef(null)
-  const tourCarousel = useRef(null)
+  const industryVisitsDialog = useRef<HTMLDialogElement>(null)
+  const tourPhotoDialog = useRef<HTMLDialogElement>(null)
+  const tourCarousel = useRef<HTMLDivElement>(null)
   const displayedTourPhotos = selectedTourGroup?.photos ?? tourPhotos
   const featurePhoto = featuredTourGroups[featuredTourIndex]?.photos[0] ?? tourPhotos[0]
   const companyTourStops = featuredTourGroups.length
@@ -84,7 +100,7 @@ export default function Education({ darkMode }) {
   const cardBg  = darkMode ? '#0b1628' : '#ffffff'
   const cardBdr = darkMode ? 'rgba(255,255,255,0.08)' : 'rgba(108,99,255,0.15)'
 
-  const openIndustryVisits = (group = null) => {
+  const openIndustryVisits = (group: TourGroup | null = null) => {
     setSelectedTourGroup(group)
     setActiveTourIndex(0)
     if (industryVisitsDialog.current && !industryVisitsDialog.current.open) {
@@ -106,7 +122,7 @@ export default function Education({ darkMode }) {
     return () => window.clearInterval(timer)
   }, [featuredTourPaused])
 
-  const updateActiveTour = event => {
+  const updateActiveTour = (event: UIEvent<HTMLDivElement>) => {
     const carousel = event.currentTarget
     const center = carousel.getBoundingClientRect().left + carousel.clientWidth / 2
     let closestIndex = 0

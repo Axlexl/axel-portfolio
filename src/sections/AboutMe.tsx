@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import type { Variants } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PuzzleText from '../components/PuzzleText'
 import { FiUser, FiMapPin, FiMail, FiPhone } from 'react-icons/fi'
@@ -7,9 +8,9 @@ import { personalInfo } from '../data/portfolioData'
 
 const traits = ['Problem Solver','Fast Learner','Team Player','Detail Oriented','Creative Thinker','Self-Motivated']
 
-const fadeUp   = (delay=0) => ({ hidden:{opacity:0,y:32}, show:{opacity:1,y:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
-const fadeLeft  = (delay=0) => ({ hidden:{opacity:0,x:-40}, show:{opacity:1,x:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
-const fadeRight = (delay=0) => ({ hidden:{opacity:0,x:40},  show:{opacity:1,x:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
+const fadeUp = (delay = 0): Variants => ({ hidden:{opacity:0,y:32}, show:{opacity:1,y:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
+const fadeLeft = (delay = 0): Variants => ({ hidden:{opacity:0,x:-40}, show:{opacity:1,x:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
+const fadeRight = (delay = 0): Variants => ({ hidden:{opacity:0,x:40}, show:{opacity:1,x:0,transition:{duration:0.55,delay,ease:'easeOut'}} })
 
 export default function AboutMe({ darkMode }) {
   const [ref, inView] = useScrollReveal(0.1)
@@ -63,7 +64,12 @@ export default function AboutMe({ darkMode }) {
                 src="/images/photo.jpg"
                 alt="Axelroy Socobos"
                 style={{ width:'100%', height:'100%', objectFit:'cover', objectPosition:'top center' }}
-                onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
+                onError={event => {
+                  const image = event.currentTarget
+                  image.style.display = 'none'
+                  const fallback = image.nextElementSibling as HTMLElement | null
+                  if (fallback) fallback.style.display = 'flex'
+                }}
               />
               <span style={{ display:'none', alignItems:'center', justifyContent:'center', width:'100%', height:'100%', fontSize:36, fontWeight:900 }}>AS</span>
             </div>

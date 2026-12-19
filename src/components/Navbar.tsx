@@ -66,7 +66,12 @@ export default function Navbar({ darkMode, setDarkMode, activeSection, scrolled,
       {/* ── Desktop nav links (center) ── */}
       <nav style={{
         display: 'none',
-        flex: 1, justifyContent: 'center', gap: 4,
+        position: 'absolute',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        justifyContent: 'center',
+        alignItems: 'center',
+        gap: 4,
       }}
         className="md:flex"
       >

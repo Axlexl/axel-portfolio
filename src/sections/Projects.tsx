@@ -2,73 +2,12 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import PuzzleText from '../components/PuzzleText'
-import { FiBriefcase, FiArrowRight, FiPlay, FiX, FiExternalLink, FiLock, FiMail, FiZoomIn } from 'react-icons/fi'
+import { FiBriefcase, FiArrowRight, FiPlay, FiX, FiExternalLink, FiLock, FiMail } from 'react-icons/fi'
 import { projects } from '../data/portfolioData'
 import { personalInfo } from '../data/portfolioData'
 
 const categories = ['All', 'Web', 'Mobile', 'Desktop']
 
-/* ── Full-screen image lightbox ── */
-function ImageLightbox({ src, alt, onClose }) {
-  useEffect(() => {
-    const onKey = e => { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
-  }, [onClose])
-
-  return (
-    <AnimatePresence>
-      <motion.div
-        key="lightbox"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        style={{
-          position: 'fixed', inset: 0, zIndex: 9500,
-          background: 'rgba(0,0,0,0.95)',
-          backdropFilter: 'blur(12px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          padding: 20, cursor: 'zoom-out',
-        }}
-      >
-        <button onClick={onClose} style={{
-          position: 'absolute', top: 20, right: 20,
-          width: 44, height: 44, borderRadius: '50%', border: 'none', cursor: 'pointer',
-          background: 'rgba(255,255,255,0.12)', color: '#fff',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          backdropFilter: 'blur(8px)', zIndex: 1,
-        }}>
-          <FiX size={20} />
-        </button>
-
-        <motion.img
-          src={src} alt={alt}
-          initial={{ scale: 0.85, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.85, opacity: 0 }}
-          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          onClick={e => e.stopPropagation()}
-          style={{
-            maxWidth: '95vw', maxHeight: '88vh',
-            objectFit: 'contain', borderRadius: 12, cursor: 'default',
-            boxShadow: '0 0 0 1px rgba(108,99,255,0.45), 0 40px 100px rgba(0,0,0,0.8)',
-          }}
-        />
-
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-          style={{ position: 'absolute', bottom: 20, fontSize: 12, color: 'rgba(255,255,255,0.4)', fontWeight: 500 }}
-        >
-          {alt} · Click anywhere or press Esc to close
-        </motion.p>
-      </motion.div>
-    </AnimatePresence>
-  )
-}
 
 /* ── Code Lock Modal ── */
 function CodeLockModal({ project, onClose }) {
@@ -459,7 +398,12 @@ export default function Projects({ darkMode }) {
                   {project.thumbnail ? (
                     <img src={project.thumbnail} alt={project.title}
                       style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top center', display: 'block' }}
-                      onError={e => { e.target.style.display='none'; e.target.nextSibling.style.display='flex' }}
+                      onError={event => {
+                        const image = event.currentTarget
+                        image.style.display = 'none'
+                        const fallback = image.nextElementSibling as HTMLElement | null
+                        if (fallback) fallback.style.display = 'flex'
+                      }}
                     />
                   ) : null}
                   <div style={{ display: project.thumbnail ? 'none' : 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', fontSize: 44 }}>

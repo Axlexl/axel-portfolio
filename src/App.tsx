@@ -87,7 +87,7 @@ function App() {
             style={{
               minHeight: '100vh',
               background: darkMode
-                ? '#020818'
+                ? '#030615'
                 : 'linear-gradient(180deg, #f8f9ff 0%, #f5f7fc 55%, #f9f8ff 100%)',
               color: darkMode ? '#e2e8f0' : '#0f172a',
               transition: 'background-color 0.3s, color 0.3s',
@@ -106,17 +106,6 @@ function App() {
               </motion.div>
             )}
 
-            {/* ── Site-wide ambient glows (dark mode only) ── */}
-            {darkMode && (
-              <>
-                <div style={{ position:'fixed', top:'-10%', left:'15%', width:700, height:700, borderRadius:'50%', pointerEvents:'none', zIndex:0,
-                  background:'radial-gradient(circle, rgba(14,165,233,0.055) 0%, transparent 65%)', filter:'blur(30px)' }} />
-                <div style={{ position:'fixed', top:'30%', right:'5%', width:550, height:550, borderRadius:'50%', pointerEvents:'none', zIndex:0,
-                  background:'radial-gradient(circle, rgba(108,99,255,0.07) 0%, transparent 65%)', filter:'blur(30px)' }} />
-                <div style={{ position:'fixed', bottom:'10%', left:'10%', width:500, height:500, borderRadius:'50%', pointerEvents:'none', zIndex:0,
-                  background:'radial-gradient(circle, rgba(14,165,233,0.045) 0%, transparent 65%)', filter:'blur(30px)' }} />
-              </>
-            )}
             {!darkMode && <div className="light-mode-effects" aria-hidden="true" />}
             <div style={{ position: 'relative', zIndex: 50 }}>
               <Navbar
