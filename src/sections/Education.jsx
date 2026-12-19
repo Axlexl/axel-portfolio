@@ -6,6 +6,23 @@ import { FiAward, FiBook, FiCalendar, FiChevronLeft, FiChevronRight, FiImage, Fi
 import { education } from '../data/portfolioData'
 import certificateImage from '../assets/tour/certi.jpg'
 
+const tourStops = [
+  { name: 'MARIOSOFT', location: 'S. Osmena Street, Lapu-Lapu City', aliases: ['MARIOSOFT'] },
+  { name: 'CUBEWORKS', location: "Door 7, Ellen's Building, 0775 Jasmin Street, Cebu City", aliases: ['CUBEWORKS'] },
+  { name: 'MATA TECHNOLOGIES', location: 'General Maxilom Avenue, Cebu City', aliases: ['MATA'] },
+  { name: 'RIVAN IT CEBU', location: 'V Rama Avenue, Cebu City', aliases: ['RIVAN'] },
+  { name: 'SANSAN', location: 'Archbishop Reyes Avenue, Lahug, Cebu City', aliases: ['SANSAN'] },
+  { name: 'PAGASA', location: 'Mactan Airport Road, Lapu-Lapu City', aliases: ['PAGASA'] },
+]
+
+const findTourStop = companyName => {
+  const normalizedName = companyName.toUpperCase()
+  const stopIndex = tourStops.findIndex(stop =>
+    stop.aliases.some(alias => normalizedName.includes(alias))
+  )
+  return stopIndex >= 0 ? { ...tourStops[stopIndex], number: stopIndex + 1 } : null
+}
+
 const tourPhotos = Object.entries(import.meta.glob(
   '../assets/tour/*.{jpg,jpeg,png,webp,avif,gif}',
   { eager: true, import: 'default', query: '?url' },
@@ -17,14 +34,24 @@ const tourPhotos = Object.entries(import.meta.glob(
 
     const numberedPhoto = name.match(/^(.*?)\s*[-_ ]tour\s*(?:\((\d*)\)|(\d+))?$/i)
     const generalPhoto = name.match(/^tour\s*(?:\((\d*)\)|(\d+))?$/i)
-    const company = generalPhoto
-      ? 'Cebu Tour Moments'
-      : (numberedPhoto?.[1] ?? name).replace(/[_-]+/g, ' ').trim()
+    if (generalPhoto) return []
+
+    const company = (numberedPhoto?.[1] ?? name).replace(/[_-]+/g, ' ').trim()
+    const stop = findTourStop(company)
+    if (!stop) return []
+
     const number = Number(numberedPhoto?.[2] || numberedPhoto?.[3] || generalPhoto?.[1] || generalPhoto?.[2])
 
-    return company ? [{ company, fileName, number: Number.isNaN(number) ? 0 : number, src }] : []
+    return [{
+      company: stop.name,
+      location: stop.location,
+      stopNumber: stop.number,
+      fileName,
+      number: Number.isNaN(number) ? 0 : number,
+      src,
+    }]
   })
-  .sort((a, b) => a.number - b.number || a.fileName.localeCompare(b.fileName))
+  .sort((a, b) => a.stopNumber - b.stopNumber || a.number - b.number || a.fileName.localeCompare(b.fileName))
 
 const tourGroups = Object.values(tourPhotos.reduce((groups, photo) => {
   if (!groups[photo.company]) groups[photo.company] = { name: photo.company, photos: [] }
@@ -32,9 +59,7 @@ const tourGroups = Object.values(tourPhotos.reduce((groups, photo) => {
   return groups
 }, {}))
   .sort((a, b) => {
-    if (a.name === 'Cebu Tour Moments') return 1
-    if (b.name === 'Cebu Tour Moments') return -1
-    return a.name.localeCompare(b.name)
+    return (a.photos[0]?.stopNumber ?? 99) - (b.photos[0]?.stopNumber ?? 99)
   })
 
 const featuredTourGroups = tourGroups.filter(group => group.name !== 'Cebu Tour Moments')
@@ -296,7 +321,7 @@ export default function Education({ darkMode }) {
                 <span className="cebu-tour-stop-details">
                   <strong>{group.name}</strong>
                   <span style={{ color: muted }}>
-                    {group.photos.length} {group.photos.length === 1 ? 'photo' : 'photos'} - Open
+                    Stop {group.photos[0].stopNumber} - {group.photos[0].location}
                   </span>
                 </span>
               </motion.button>
@@ -392,7 +417,7 @@ export default function Education({ darkMode }) {
           </h3>
           <p style={{ fontSize: 13, lineHeight: 1.7, color: muted, marginBottom: 20 }}>
             {selectedTourGroup
-              ? `${selectedTourGroup.photos.length} ${selectedTourGroup.photos.length === 1 ? 'photo' : 'photos'} from this tour stop.`
+              ? `Stop ${selectedTourGroup.photos[0].stopNumber} - ${selectedTourGroup.photos[0].location}`
               : 'Academic tour memories and company visits connected to my BSIT studies.'}
             {displayedTourPhotos.length === 0 && ' Add photos to src/assets/tour to feature your Cebu tour.'}
           </p>

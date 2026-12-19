@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import PuzzleText from './PuzzleText'
 
 const LOADING_DURATION = 1500
 
 export default function LoadingScreen({ onComplete }) {
   const [exiting, setExiting] = useState(false)
   const [progress, setProgress] = useState(0)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const startedAt = performance.now()
@@ -72,6 +74,57 @@ export default function LoadingScreen({ onComplete }) {
           textAlign: 'center',
         }}
       >
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: '50%',
+            top: 18,
+            width: 138,
+            height: 138,
+            transform: 'translate(-50%, -68%)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gridTemplateRows: 'repeat(3, 1fr)',
+            gap: 3,
+            opacity: 0.28,
+            filter: 'blur(0.2px)',
+          }}
+        >
+          {Array.from({ length: 9 }).map((_, index) => (
+            <motion.span
+              key={index}
+              initial={reduceMotion ? false : {
+                opacity: 0,
+                x: ((index % 3) - 1) * (24 + index * 2),
+                y: (Math.floor(index / 3) - 1) * (24 + index),
+                rotate: (index % 2 ? 1 : -1) * (12 + index * 2),
+                scale: 0.72,
+              }}
+              animate={{
+                opacity: [0.28, 0.72, 0.28],
+                x: 0,
+                y: 0,
+                rotate: 0,
+                scale: 1,
+              }}
+              transition={{
+                opacity: reduceMotion ? { duration: 0 } : { duration: 1.8, repeat: Infinity, delay: index * 0.08 },
+                x: { duration: 0.8, delay: index * 0.055, ease: [0.16, 1, 0.3, 1] },
+                y: { duration: 0.8, delay: index * 0.055, ease: [0.16, 1, 0.3, 1] },
+                rotate: { duration: 0.8, delay: index * 0.055, ease: [0.16, 1, 0.3, 1] },
+                scale: { duration: 0.8, delay: index * 0.055, ease: [0.16, 1, 0.3, 1] },
+              }}
+              style={{
+                border: '1px solid rgba(167,139,250,0.72)',
+                borderRadius: index % 2 ? '16px 7px 16px 7px' : '7px 16px 7px 16px',
+                background: 'linear-gradient(135deg, rgba(108,99,255,0.24), rgba(167,139,250,0.08))',
+                boxShadow: 'inset 0 0 12px rgba(167,139,250,0.12)',
+              }}
+            />
+          ))}
+        </div>
+
         <motion.div
           animate={{ y: [0, -4, 0] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
@@ -83,7 +136,7 @@ export default function LoadingScreen({ onComplete }) {
             letterSpacing: '-0.06em',
           }}
         >
-          axs<span style={{ color: '#818cf8' }}>.</span>dv
+          <PuzzleText text="axs.dv" active={!exiting} baseDelay={0.08} stagger={0.07} />
         </motion.div>
 
         <p style={{
