@@ -3,6 +3,8 @@ import { memo, useEffect, useRef } from 'react'
 type Star = {
   x: number
   y: number
+  vx: number
+  vy: number
   z: number
   size: number
   alpha: number
@@ -72,6 +74,8 @@ export default memo(function StarField() {
       stars = Array.from({ length: Math.min(150, Math.round((width * height) / 10500)) }, () => ({
         x: random(0, width),
         y: random(0, height),
+        vx: random(-0.018, 0.018),
+        vy: random(0.008, 0.038),
         z: random(0.12, 0.95),
         size: random(0.45, 1.25),
         alpha: random(0.28, 0.82),
@@ -174,6 +178,16 @@ export default memo(function StarField() {
 
       stars.forEach(star => {
         star.phase += star.speed
+        star.x += star.vx * (0.55 + star.z)
+        star.y += star.vy * (0.55 + star.z)
+
+        if (star.x < -30) star.x = width + 30
+        if (star.x > width + 30) star.x = -30
+        if (star.y > height + 30) {
+          star.y = -30
+          star.x = random(0, width)
+        }
+
         const depth = 0.55 + star.z * 0.85
         const parallaxX = pointer.x * (1.2 + star.z * 2.2)
         const parallaxY = pointer.y * (1.2 + star.z * 2.2)
@@ -221,6 +235,8 @@ export default memo(function StarField() {
       for (let i = sparks.length - 1; i >= 0; i--) {
         const spark = sparks[i]
         spark.life++
+        spark.y += 0.08
+        if (spark.y > height + 20) spark.y = -20
         drawSpark(spark)
         if (spark.life >= spark.maxLife) sparks.splice(i, 1)
       }
